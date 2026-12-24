@@ -61,7 +61,7 @@ Copy the IPK to `/tmp` on the TV (for example with `scp`), then run:
 
 ```sh
 luna-send -i luna://com.webos.appInstallService/dev/install \
-  '{"id":"com.ares.defaultName","ipkUrl":"/tmp/org.homebrew.ipkinstaller_1.1.1_all.ipk","subscribe":true}'
+  '{"id":"org.homebrew.IpkInstaller","ipkUrl":"/tmp/org.homebrew.ipkinstaller_1.1.1_all.ipk","subscribe":true}'
 ```
 
 Wait for `"statusValue":30` and `"state":"installed"`.
