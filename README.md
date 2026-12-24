@@ -4,6 +4,9 @@ Install webOS `.ipk` packages on your TV straight from your phone or computer.
 
 Ipk Installer is a small webOS TV app that starts a local web server on the TV. Open the page in a browser on the same Wi-Fi/LAN, enter the PIN shown on the TV, pick an `.ipk`, and the TV installs it automatically.
 
+## IMPORTANT
+- **Project is entirely made with AI (Deepseek)**
+
 ## Compatibility
 
 - **Compatible with webOS 5.x through webOS 26.**
