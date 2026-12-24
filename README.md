@@ -49,7 +49,7 @@ Ipk Installer is a small webOS TV app that starts a local web server on the TV. 
 
 ## Install
 
-Download `org.homebrew.ipkinstaller_1.1.1_all.ipk` from the [dist](dist/) folder (or build it yourself) and transfer it to the TV.
+Download `org.homebrew.ipkinstaller_1.1.1_all.ipk` from the [Releases](https://github.com/Decayingfishi/IpkInstallerWebOS/releases/tag/Release) folder (or build it yourself) and transfer it to the TV.
 
 ### Homebrew Channel
 
