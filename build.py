@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the IPK Drop webOS .ipk using only the Python standard library."""
+"""Build the Ipk Installer webOS .ipk using only the Python standard library."""
 import gzip
 import io
 import json
@@ -9,7 +9,7 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.join(ROOT, "app")
-ID = "org.homebrew.ipkdrop"
+ID = "org.homebrew.ipkinstaller"
 
 
 def tar_gz(entries):
