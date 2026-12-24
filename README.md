@@ -1,8 +1,8 @@
-# IPK Drop
+# IPK Installer
 
 Install webOS `.ipk` packages on your TV straight from your phone or computer.
 
-IPK Drop is a small webOS TV app that starts a local web server on the TV. Open the page in a browser on the same Wi-Fi/LAN, enter the PIN shown on the TV, pick an `.ipk`, and the TV installs it automatically.
+IPK Installer is a small webOS TV app that starts a local web server on the TV. Open the page in a browser on the same Wi-Fi/LAN, enter the PIN shown on the TV, pick an `.ipk`, and the TV installs it automatically.
 
 ## Compatibility
 
@@ -69,10 +69,10 @@ Wait for `"statusValue":30` and `"state":"installed"`.
 ### webOS CLI
 
 ```sh
-ares-install -d <device-name> org.homebrew.ipkdrop_1.1.0_all.ipk
+ares-install -d <device-name> org.homebrew.ipkinstaller_1.1.0_all.ipk
 ```
 
-After installing, open **IPK Drop** from the TV launcher.
+After installing, open **IPK Installer** from the TV launcher.
 
 ## Use
 
