@@ -1,0 +1,16 @@
+{
+  "id": "org.homebrew.ipkinstaller",
+  "version": "1.1.1",
+  "vendor": "homebrew",
+  "type": "web",
+  "main": "index.html",
+  "title": "Ipk Installer",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#0b1a20",
+  "bgColor": "#071115",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "uiRevision": 2,
+  "requiredPermissions": []
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ipk Installer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M9 11l2 2 4-4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><svg><use href="#i-upload"/></svg></div>
+        <div>
+          <div class="brand-name">Ipk Installer</div>
+          <div class="brand-sub">Local upload server · installs IPKs automatically</div>
+        </div>
+      </div>
+
+      <div class="pin-card" id="pin-card" aria-live="polite">
+        <div class="pin-label">UPLOAD PIN</div>
+        <div class="pin-value" id="pin-value" aria-label="No PIN while server is stopped">------</div>
+      </div>
+
+      <div class="root-card checking" id="root-card">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <div class="root-title" id="root-title">Connecting…</div>
+          <div class="root-sub" id="root-sub">Checking Homebrew Channel</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="server-card" id="server-card">
+        <div class="eyebrow">LOCAL SERVER</div>
+        <h1 id="server-headline">Starting…</h1>
+        <p class="server-sub" id="server-sub"></p>
+
+        <div class="connect" id="connect-area" hidden>
+          <div class="qr-box" id="qr" aria-label="QR code for the upload page"></div>
+          <div class="connect-info">
+            <div class="connect-label">Open this address on your phone or computer</div>
+            <div class="url" id="url-main"></div>
+            <div class="alt-wrap" id="alt-wrap" hidden>
+              <div class="alt-label">Other TV addresses</div>
+              <div class="alt-list" id="url-alt"></div>
+            </div>
+            <div class="connect-note">Upload an <code>.ipk</code> on that page. It is sent to this TV and installed automatically.</div>
+          </div>
+        </div>
+
+        <div class="server-hint" id="server-hint"></div>
+      </section>
+
+      <aside class="side">
+        <section class="install-card">
+          <div class="section-title">Last install</div>
+          <div class="install-empty" id="install-empty">No uploads yet. Files you send from your phone or computer will appear here.</div>
+          <div class="install-box" id="install-box" hidden>
+            <div class="install-head">
+              <span class="install-dot" id="install-dot" aria-hidden="true"></span>
+              <strong id="install-state"></strong>
+            </div>
+            <div class="install-file" id="install-file"></div>
+            <div class="install-msg" id="install-msg"></div>
+            <div class="install-meta" id="install-meta"></div>
+          </div>
+        </section>
+
+        <section class="steps-card">
+          <div class="step"><span class="step-num">1</span><div><strong>Open the address</strong><span>Use a phone or computer on the same Wi-Fi or LAN.</span></div></div>
+          <div class="step"><span class="step-num">2</span><div><strong>Choose an IPK &amp; enter the PIN</strong><span>Pick a webOS <code>.ipk</code>, type the PIN shown at the top of the TV, then press Upload &amp; install.</span></div></div>
+          <div class="step"><span class="step-num">3</span><div><strong>It installs on the TV</strong><span>This screen shows the result. The new app appears in your launcher.</span></div></div>
+        </section>
+
+        <div class="controls">
+          <button type="button" class="btn btn-primary" id="btn-start">Start server</button>
+          <button type="button" class="btn" id="btn-stop">Stop server</button>
+          <button type="button" class="btn btn-pin" id="btn-pin">PIN refresh</button>
+          <button type="button" class="btn" id="btn-refresh">Refresh</button>
+          <button type="button" class="btn btn-ghost" id="btn-exit">Exit app</button>
+        </div>
+        <div class="footer-hint"><strong>PIN refresh</strong> makes a new PIN and invalidates the old one. Closing this app leaves the server running so uploads keep working. Use <strong>Stop server</strong> to shut it down and expire the PIN.</div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/webOSTV.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

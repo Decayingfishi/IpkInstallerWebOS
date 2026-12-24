@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1418">
+  <meta name="ipkinstaller-token" content="{{TOKEN}}">
+  <title>Ipk Installer · Install on TV</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 7v23"/>
+          <path d="M14 21l10 10 10-10"/>
+          <path d="M8 35v4a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">IPK INSTALLER</div>
+        <h1>Install an app on your TV</h1>
+      </div>
+    </header>
+
+    <section class="card upload-card">
+      <p class="lead">Choose a webOS <code>.ipk</code> file, enter the PIN shown at the top of the TV, and it installs automatically.</p>
+
+      <div class="pin-field">
+        <label class="pin-label" for="pin">TV PIN</label>
+        <div class="pin-row">
+          <input class="pin-input" id="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="6-digit PIN" aria-describedby="pin-help">
+          <span class="pin-help" id="pin-help">Shown at the top of the TV. Use PIN refresh on the TV for a new one.</span>
+        </div>
+      </div>
+
+      <label class="drop" id="drop" for="file">
+        <input class="file-input" id="file" type="file" accept=".ipk,application/octet-stream">
+        <svg class="drop-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="10" width="48" height="44" rx="10"/>
+          <path d="M32 21v20"/>
+          <path d="M23 32l9-11 9 11"/>
+        </svg>
+        <span class="drop-title" id="drop-title">Choose an .ipk file</span>
+        <span class="drop-sub" id="drop-sub">or drop it here · up to 256 MB</span>
+      </label>
+
+      <div class="file-row" id="file-row" hidden>
+        <div class="file-icon" aria-hidden="true">IPK</div>
+        <div class="file-info">
+          <div class="file-name" id="file-name"></div>
+          <div class="file-size" id="file-size"></div>
+        </div>
+      </div>
+
+      <button class="primary" id="upload" type="button" disabled>Upload &amp; install</button>
+      <div class="alert" id="error" role="alert" hidden></div>
+    </section>
+
+    <section class="card status-card" id="status-card" aria-live="polite" hidden>
+      <div class="status-head">
+        <span class="dot" id="status-dot" aria-hidden="true"></span>
+        <strong id="status-title"></strong>
+      </div>
+      <p class="status-message" id="status-message"></p>
+      <div class="bar" id="bar"><span class="bar-fill" id="bar-fill"></span></div>
+      <div class="status-meta" id="status-meta"></div>
+    </section>
+
+    <p class="footnote">Only install IPKs you trust. The TV installs the file you send here.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# IPK Installer
+# Ipk Installer
 
 Install webOS `.ipk` packages on your TV straight from your phone or computer.
 
-IPK Installer is a small webOS TV app that starts a local web server on the TV. Open the page in a browser on the same Wi-Fi/LAN, enter the PIN shown on the TV, pick an `.ipk`, and the TV installs it automatically.
+Ipk Installer is a small webOS TV app that starts a local web server on the TV. Open the page in a browser on the same Wi-Fi/LAN, enter the PIN shown on the TV, pick an `.ipk`, and the TV installs it automatically.
 
 ## Compatibility
 
@@ -49,7 +49,7 @@ IPK Installer is a small webOS TV app that starts a local web server on the TV. 
 
 ## Install
 
-Download `org.homebrew.ipkdrop_1.1.0_all.ipk` from the [Releases](https://github.com/Decayingfishi/IpkInstallerWebOS/Releases) (or build it yourself) and transfer it to the TV.
+Download `org.homebrew.ipkinstaller_1.1.1_all.ipk` from the [dist](dist/) folder (or build it yourself) and transfer it to the TV.
 
 ### Homebrew Channel
 
@@ -61,7 +61,7 @@ Copy the IPK to `/tmp` on the TV (for example with `scp`), then run:
 
 ```sh
 luna-send -i luna://com.webos.appInstallService/dev/install \
-  '{"id":"com.ares.defaultName","ipkUrl":"/tmp/org.homebrew.ipkdrop_1.1.0_all.ipk","subscribe":true}'
+  '{"id":"com.ares.defaultName","ipkUrl":"/tmp/org.homebrew.ipkinstaller_1.1.1_all.ipk","subscribe":true}'
 ```
 
 Wait for `"statusValue":30` and `"state":"installed"`.
@@ -69,14 +69,14 @@ Wait for `"statusValue":30` and `"state":"installed"`.
 ### webOS CLI
 
 ```sh
-ares-install -d <device-name> org.homebrew.ipkinstaller_1.1.0_all.ipk
+ares-install -d <device-name> org.homebrew.ipkinstaller_1.1.1_all.ipk
 ```
 
-After installing, open **IPK Installer** from the TV launcher.
+After installing, open **Ipk Installer** from the TV launcher.
 
 ## Use
 
-1. Open **IPK Drop** on the TV. The server starts automatically and a 6-digit PIN appears at the top of the screen.
+1. Open **Ipk Installer** on the TV. The server starts automatically and a 6-digit PIN appears at the top of the screen.
 2. Open the displayed URL (for example `http://192.168.1.50:8080`) or scan the QR code on your phone or computer.
 3. Enter the PIN shown on the TV.
 4. Choose an `.ipk` and press **Upload & install**.
@@ -92,7 +92,7 @@ Requires only Python 3:
 python3 build.py
 ```
 
-The package is written to `dist/org.homebrew.ipkdrop_1.1.0_all.ipk`.
+The package is written to `dist/org.homebrew.ipkinstaller_1.1.1_all.ipk`.
 
 ## Tests
 
@@ -109,20 +109,20 @@ node tests/browser.test.js   # optional, needs Chromium/Playwright Chromium
 
 | Path | Purpose |
 | --- | --- |
-| `/usr/palm/applications/org.homebrew.ipkdrop/` (or developer/cryptofs app path) | App UI and server files |
-| `/tmp/ipkdrop-status.json` | Live server state, install status, and current PIN for the TV UI |
-| `/tmp/ipkdrop.pid` | Server PID |
-| `/tmp/ipkdrop.log` | Server log |
-| `/tmp/ipkdrop-upload-*.ipk` | In-flight uploads, removed after install |
+| `/usr/palm/applications/org.homebrew.ipkinstaller/` (or developer/cryptofs app path) | App UI and server files |
+| `/tmp/ipkinstaller-status.json` | Live server state, install status, and current PIN for the TV UI |
+| `/tmp/ipkinstaller.pid` | Server PID |
+| `/tmp/ipkinstaller.log` | Server log |
+| `/tmp/ipkinstaller-upload-*.ipk` | In-flight uploads, removed after install |
 
 ## Notes and limitations
 
 - Compatible with webOS 5.x–26 in theory, but **only tested on webOS 25**; other versions are unverified.
 - Requires Homebrew Channel root mode and Node at `/usr/bin/node`.
 - The server uses plain HTTP with a PIN, so use it only on a trusted local network.
-- Installing an IPK that replaces **IPK Drop** or **Homebrew Channel** can interrupt the running server or install session.
+- Installing an IPK that replaces **Ipk Installer** or **Homebrew Channel** can interrupt the running server or install session.
 - The built-in tests use a fake `luna-send`; actual installation depends on your TV's `appInstallService`.
 
 ## App ID
 
-`org.homebrew.ipkdrop`
+`org.homebrew.ipkinstaller`
